@@ -2,7 +2,7 @@
 title: Contributing
 permalink: /contributing.html
 created_at: 2014-12-23 22:50:09 +0100
-last_modified_at: 2026-08-10 15:00:00 +0200
+last_modified_at: 2026-12-08 20:42:00 +0100
 ---
 
 # Contributing
@@ -87,7 +87,7 @@ We do, however, absolutely require you to take full ownership of your contributi
 fix, modify, perfect, and reason about - just like it always was.
 
 Don't be a meat proxy. "The AI did this" is not enough. If you feel tempted to open a PR with the result of a one-shot
-prompt, don't. Intead, open an issue with the idea and possibly the prompt. We can run it ourselves and work directly
+prompt, don't. Instead, open an issue with the idea and possibly the prompt. We can run it ourselves and work directly
 with the AI to get a cool improvement to *boxes* based on your idea. That can be a valuable contribution, too.
 
 
