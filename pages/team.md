@@ -34,7 +34,7 @@ be much harder to enjoy running *boxes* everywhere.
     </tr>
   </thead>
   <tbody>
-    <tr><td>Linux</td>   <td>Arch</td>     <td>pacman</td>      <td><span class="atmention"><a href="https://github.com/hildigerr">@hildigerr</a></span></td> <td>&nbsp;</td></tr>
+    <tr><td>Linux</td>   <td>Arch</td>     <td>AUR</td>         <td><span class="atmention"><a href="https://github.com/hildigerr">@hildigerr</a></span></td> <td>&nbsp;</td></tr>
     <tr><td>Linux</td>   <td>CRUX</td>     <td>pkgadd</td>      <td><span class="atmention"><a href="https://github.com/TimB87">@TimB87</a></span></td>       <td>&nbsp;</td></tr>
     <tr><td>Linux</td>   <td>Debian</td>   <td>apt</td>         <td><span class="atmention"><a href="https://github.com/carnil">@carnil</a></span></td>       <td>&nbsp;</td></tr>
     <tr><td>Linux</td>   <td>Fedora</td>   <td>rpm</td>         <td><span class="atmention"><a href="https://github.com/tim77">@tim77</a></span></td>         <td><span class="atmention"><a href="https://github.com/jhrozek">@jhrozek</a></span></td></tr>
