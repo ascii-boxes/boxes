@@ -5,7 +5,7 @@ redirect_from:
   - /docs/faq.html
   - /docs/faq.shtml
 created_at: 1999-04-06
-last_modified_at: 2025-05-15 21:35:00 +0200
+last_modified_at: 2026-12-14 16:15:00 +0100
 ---
 
 # FAQ
@@ -149,10 +149,19 @@ wasn't really a rewrite, but rather we take the C code and cross-compile it to s
 double our maintenance effort. I've been maintaining *boxes* for over 25 years now, and you can imagine that my life
 is very different now than it was then. *boxes* is kept going on a very slim time budget. I need to be careful and
 choose my battles wisely. That doesn't mean large efforts are totally out of the question, as we see with Unicode
-and color support which was eventually added. But it took many years to do that. A rewrite, or even just a major
+and color support which was eventually added. But it took a long time to do that. A rewrite, or even just a major
 increase in support effort, is just not possible.
 
 So it comes down to effort for me. On the upside, that means that if *you* were to contribute a reimplementation
 of *boxes* in another language, and that implementation passed the
 [end-to-end test suite]({{ site.baseurl}}/testing.html#black-box-tests), then that's great! If you'd be willing to
 do all the maintenance, I would host it under the [ascii-boxes](https://github.com/ascii-boxes) group on GitHub!
+
+**Update 2026:** Alright, AI arrived, unexpectedly. Which prompts me (ha!) to write this little addition. AI makes it
+possible to rewrite in another language quite easily, especially given the extensive tests that we've got. Of course,
+**the answer is still no.** - The reason shifted, however. Capturing and correctly replicating all the details of the
+original implementation is now fairly easy. But: I am responsible for the code, and I want to control what it does.
+I won't be able to do that in a language that I don't know. And even if it was a language that I do know, support
+effort would multiply, which pretty much means that my *entire* effort would multiply, given that feature development
+was completed many years ago. So again, a rewrite will only happen if someone else takes on the extra effort in the
+long term in a credible way.
