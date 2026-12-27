@@ -259,6 +259,7 @@ PFILENAME [^\r\n]+
 
     len = p - yytext;                    /* yyless(n): push back all but the first n */
     yyless (len);                        /* allow the lexer to return YENDSAMPLE */
+    yy_set_bol(0);                       /* let the unanchored ends rule match */
 
     sample[len] = '\n';                  /* replace 'e' with newline */
     btrim(sample, &len);
