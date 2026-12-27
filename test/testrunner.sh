@@ -30,14 +30,12 @@ declare opt_coverage_per_test=false
 declare opt_suite=false
 declare opt_testCase=""
 
-declare branchCoverage=lcov_branch_coverage
-declare -a lcovArgs=(--ignore-errors unused)
-declare -a lcovCaptureArgs=()
+declare -a lcovArgs=()
+declare -a lcovCaptureArgs=(--ignore-errors unused)
 declare -ar lcovCaptureRcArgs=(--rc geninfo_unexecuted_blocks=1)
 declare -ar lcovExcludeArgs=(--exclude '*/lex.yy.c' --exclude '*/parser.c' --exclude '*/lexer.l' --exclude '*/parser.y')
 
 if [[ $(uname) == "Darwin" ]]; then
-    branchCoverage=branch_coverage
     lcovArgs+=(--rc derive_function_end_line=0)
 fi
 
@@ -127,7 +125,7 @@ function cov_baseline()
             echo "Creating coverage baseline ..."
             lcov --capture --initial --no-recursion --directory ${OUT_DIR} --base-directory ${SRC_DIR} \
                 "${lcovCaptureArgs[@]}" "${lcovCaptureRcArgs[@]}" "${lcovExcludeArgs[@]}" "${lcovArgs[@]}" \
-                --rc "${branchCoverage}=1" --output-file ${BASELINE_FILE} || return 1
+                --rc "branch_coverage=1" --output-file ${BASELINE_FILE} || return 1
             echo -e "Coverage baseline created in ${BASELINE_FILE}\n"
         fi
     fi
@@ -177,7 +175,7 @@ function measure_coverage()
         cp ${OUT_DIR}/*.gc* "${testResultsDir}"
         lcov --capture --directory "${testResultsDir}" --base-directory ${SRC_DIR} --test-name "${tcBaseName}" --quiet \
             "${lcovCaptureArgs[@]}" "${lcovCaptureRcArgs[@]}" "${lcovExcludeArgs[@]}" "${lcovArgs[@]}" \
-            --rc "${branchCoverage}=1" --output-file "${testResultsDir}/coverage.info" || return 1
+            --rc "branch_coverage=1" --output-file "${testResultsDir}/coverage.info" || return 1
         echo -n "    Coverage: "
         lcov --summary "${testResultsDir}/coverage.info" 2>&1 | grep 'lines...' | grep -oP '\d+\.\d*%' || return 1
     fi
@@ -193,7 +191,7 @@ function consolidate_coverage()
         pushd ${OUT_DIR}/test-results || exit 1
         # LCOV 2.5 cannot reread branch data merged under multiple test names (lcov#522).
         find . -name "*.info" | xargs printf -- '--add-tracefile %s\n' | xargs --exit \
-            lcov --forget-test-names --rc "${branchCoverage}=1" "${lcovExcludeArgs[@]}" "${lcovArgs[@]}" \
+            lcov --forget-test-names --rc "branch_coverage=1" "${lcovArgs[@]}" \
                 --output-file ../${COVERAGE_FILE} --add-tracefile ../${BASELINE_FILE} || status=$?
         popd || exit 1
         if [ ${status} -ne 0 ]; then

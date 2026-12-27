@@ -31,14 +31,12 @@ declare -r COVERAGE_FILE=${COVERAGE_DIR}/coverage.info
 # Command Line Options
 declare opt_coverage=false
 
-declare branchCoverage=lcov_branch_coverage
 declare -a lcovArgs=(--ignore-errors unused)
 declare -a lcovCaptureArgs=()
 declare -ar lcovCaptureRcArgs=(--rc geninfo_unexecuted_blocks=1)
 declare -ar lcovExcludeArgs=(--exclude '*/lex.yy.c' --exclude '*/parser.c' --exclude '*/lexer.l' --exclude '*/parser.y')
 
 if [[ $(uname) == "Darwin" ]]; then
-    branchCoverage=branch_coverage
     lcovArgs+=(--rc derive_function_end_line=0)
 fi
 
@@ -201,7 +199,7 @@ function measure_coverage()
         cp ${OUT_DIR}/*.gc* "${COVERAGE_DIR}"
         lcov --capture --directory "${COVERAGE_DIR}" --base-directory "${SRC_DIR}" --test-name SunnyDayTests \
             --quiet "${lcovCaptureArgs[@]}" "${lcovCaptureRcArgs[@]}" "${lcovExcludeArgs[@]}" "${lcovArgs[@]}" \
-            --rc "${branchCoverage}=1" --output-file "${COVERAGE_FILE}" || return 1
+            --rc "branch_coverage=1" --output-file "${COVERAGE_FILE}" || return 1
         echo -n "    Coverage: "
         lcov --summary "${COVERAGE_FILE}" 2>&1 | grep 'lines...' | grep -oP '\d+\.\d*%' || return 1
     fi
