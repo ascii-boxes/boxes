@@ -199,7 +199,7 @@ $(OUT_DIR)/zip/$(PKG_NAME).zip:
 	@echo Windows ZIP file created at $(OUT_DIR)/zip/$(PKG_NAME).zip
 
 package: build
-	$(MAKE) BOXES_PLATFORM=unix $(PKG_NAME).tar.gz
+	$(MAKE) BOXES_PLATFORM=unix $(OUT_DIR)/$(PKG_NAME).tar.gz
 
 windows.package: windows $(OUT_DIR)/zip/$(PKG_NAME).zip
 
